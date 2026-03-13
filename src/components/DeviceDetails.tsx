@@ -5,11 +5,11 @@ export default function DeviceDetails({
   device,
   onSaveCredentials,
   onSaveStream
-}: {
+}: Readonly<{
   device?: DeviceRecord;
   onSaveCredentials: (deviceId: string, username: string, password: string) => void;
   onSaveStream: (deviceId: string, kind: StreamKind, url: string, requiresAuth: boolean) => void;
-}) {
+}>) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [url, setUrl] = useState("");
@@ -48,6 +48,7 @@ export default function DeviceDetails({
         <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="username" />
         <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="password" type="password" />
         <button
+          type="button"
           disabled={!username.trim() || !password.trim()}
           onClick={() => onSaveCredentials(device.id, username, password)}
         >
@@ -66,9 +67,9 @@ export default function DeviceDetails({
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="stream URL" />
         <label className="checkbox">
           <input type="checkbox" checked={requiresAuth} onChange={(e) => setRequiresAuth(e.target.checked)} />
-          Requires auth
+          {" Requires auth"}
         </label>
-        <button onClick={() => onSaveStream(device.id, kind, url, requiresAuth)}>Save stream</button>
+        <button type="button" disabled={!url.trim()} onClick={() => onSaveStream(device.id, kind, url, requiresAuth)}>Save stream</button>
       </div>
     </div>
   );
